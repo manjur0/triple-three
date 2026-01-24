@@ -1,28 +1,25 @@
-import React from "react";
+import Square from "./Components/Square";
 
-const Square = () => {
+const Board = () => {
   return (
     <div>
-      <button className="bg-white border border-gray-100 h-12 w-12 m-1 leading-9 text-lg">
-        X
-      </button>
-      <button className="bg-white border border-gray-100 h-12 w-12 m-1 leading-9 text-lg">
-        X
-      </button>
-      <button className="bg-white border border-gray-100 h-12 w-12 m-1 leading-9 text-lg">
-        X
-      </button>
-      <button className="bg-white border border-gray-100 h-12 w-12 m-1 leading-9 text-lg">
-        X
-      </button>
-      <button className="bg-white border border-gray-100 h-12 w-12 m-1 leading-9 text-lg">
-        X
-      </button>
-      <button className="bg-white border border-gray-100 h-12 w-12 m-1 leading-9 text-lg">
-        X
-      </button>
+      <div>
+        <Square />
+        <Square />
+        <Square />
+      </div>
+      <div>
+        <Square />
+        <Square />
+        <Square />
+      </div>
+      <div>
+        <Square />
+        <Square />
+        <Square />
+      </div>
     </div>
   );
 };
 
-export default Square;
+export default Board;

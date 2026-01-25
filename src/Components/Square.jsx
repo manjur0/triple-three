@@ -1,12 +1,7 @@
-import { useState } from "react";
-
-const Square = ({ value }) => {
-  const handleClick = () => {
-    console.log("square clicked");
-  };
+const Square = ({ value, onSquareClick }) => {
   return (
     <button
-      onClick={handleClick}
+      onClick={onSquareClick}
       className="bg-white border border-gray-300 h-12 w-12 m-1 leading-9 text-lg rounded-md"
     >
       {value}

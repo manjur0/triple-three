@@ -3,12 +3,18 @@ import Square from "./Components/Square";
 
 const Board = () => {
   const [squares, setSquare] = useState(Array(9).fill(null));
+  const [xIsNext, setXisNext] = useState(true);
 
   const handleClick = (i) => {
-    console.log("click");
     const nextSquare = squares.slice();
-    nextSquare[i] = "X";
+    //Conditioning for next point
+    if (xIsNext) {
+      nextSquare[i] = "X";
+    } else {
+      nextSquare[i] = "O";
+    }
     setSquare(nextSquare);
+    setXisNext(!xIsNext);
   };
   return (
     <div>

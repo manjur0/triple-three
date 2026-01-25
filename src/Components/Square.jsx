@@ -1,9 +1,8 @@
 import { useState } from "react";
 
-const Square = () => {
-  const [value, setValue] = useState(null);
+const Square = ({ value }) => {
   const handleClick = () => {
-    setValue("X");
+    console.log("square clicked");
   };
   return (
     <button

@@ -4,11 +4,17 @@ import Square from "./Components/Square";
 const Board = () => {
   const [squares, setSquare] = useState(Array(9).fill(null));
   const [xIsNext, setXisNext] = useState(true);
-
+  const winner = calculateWinner(squares);
+  let status;
+  if (winner) {
+    status = "Winner: " + winner;
+  } else {
+    status = "Next player: " + (xIsNext ? "X" : "O");
+  }
   const handleClick = (i) => {
     const nextSquare = squares.slice();
     // if square have any value then it will return empty
-    if (squares[i]) {
+    if (squares[i] || winner) {
       return;
     }
     //Conditioning for next point
@@ -21,7 +27,8 @@ const Board = () => {
     setXisNext(!xIsNext);
   };
   return (
-    <div>
+    <div className="bg-gray-200 p-4 rounded-lg content-center  inline-block">
+      <div className="mb-4 text-lg font-medium">{status}</div>
       <div>
         <Square value={squares[0]} onSquareClick={() => handleClick(0)} />
         <Square value={squares[1]} onSquareClick={() => handleClick(1)} />
@@ -42,3 +49,23 @@ const Board = () => {
 };
 
 export default Board;
+
+function calculateWinner(squares) {
+  const lines = [
+    [0, 1, 2],
+    [3, 4, 5],
+    [6, 7, 8],
+    [0, 3, 6],
+    [1, 4, 7],
+    [2, 5, 8],
+    [0, 4, 8],
+    [2, 4, 6],
+  ];
+  for (let i = 0; i < lines.length; i++) {
+    const [a, b, c] = lines[i];
+    if (squares[a] && squares[a] === squares[b] && squares[a] === squares[c]) {
+      return squares[a];
+    }
+  }
+  return null;
+}

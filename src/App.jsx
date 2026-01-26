@@ -7,6 +7,10 @@ const Board = () => {
 
   const handleClick = (i) => {
     const nextSquare = squares.slice();
+    // if square have any value then it will return empty
+    if (squares[i]) {
+      return;
+    }
     //Conditioning for next point
     if (xIsNext) {
       nextSquare[i] = "X";

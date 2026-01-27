@@ -1,9 +1,7 @@
 import { useState } from "react";
 import Square from "./Components/Square";
 
-const Board = () => {
-  const [squares, setSquare] = useState(Array(9).fill(null));
-  const [xIsNext, setXisNext] = useState(true);
+const Board = ({ squares, xIsNext, onPlay }) => {
   const winner = calculateWinner(squares);
   let status;
   if (winner) {
@@ -23,8 +21,7 @@ const Board = () => {
     } else {
       nextSquare[i] = "O";
     }
-    setSquare(nextSquare);
-    setXisNext(!xIsNext);
+    onPlay(nextSquare);
   };
   return (
     <div className="bg-gray-200 p-4 rounded-lg content-center  inline-block">
@@ -49,13 +46,46 @@ const Board = () => {
 };
 
 export default function Game() {
+  const [history, setHistory] = useState([Array(9).fill(null)]);
+  const [xIsNext, setXisNext] = useState(true);
+
+  const currentSquares = history[history.length - 1];
+  const handlePlay = (nextSquare) => {
+    setHistory([...history, nextSquare]);
+    setXisNext(!xIsNext);
+  };
+
+  // Rendering game history buttons
+  const gameHistory = history.map((squares, move) => {
+    let description;
+    if (move > 0) {
+      description = "Go to move #" + move;
+    } else {
+      description = "Go to game start";
+    }
+    return (
+      <li key={move}>
+        <button
+          className="text-blue-500 underline"
+          onClick={() => {
+            setHistory(history.slice(0, move + 1));
+            setXisNext(move % 2 === 0);
+          }}
+        >
+          {description}
+        </button>
+      </li>
+    );
+  });
+
   return (
     <div className="flex justify-center mt-5 gap-10">
       <div>
-        <Board />
+        <Board squares={currentSquares} xIsNext={xIsNext} onPlay={handlePlay} />
       </div>
       <div>
         <h2 className="font-semibold">Game History</h2>
+        <ol>{gameHistory}</ol>
       </div>
     </div>
   );

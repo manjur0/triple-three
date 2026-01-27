@@ -78,8 +78,21 @@ export default function Game() {
     );
   });
 
+  const resetButton = () => {
+    setHistory([Array(9).fill(null)]);
+    setXisNext(true);
+  };
+
   return (
     <div className="flex justify-center mt-5 gap-10">
+      <div>
+        <button
+          onClick={resetButton}
+          className="text-blue-500 underline cursor-pointer  hover:text-red-500"
+        >
+          Reset Game
+        </button>
+      </div>
       <div>
         <Board squares={currentSquares} xIsNext={xIsNext} onPlay={handlePlay} />
       </div>

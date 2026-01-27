@@ -48,7 +48,18 @@ const Board = () => {
   );
 };
 
-export default Board;
+export default function Game() {
+  return (
+    <div className="flex justify-center mt-5 gap-10">
+      <div>
+        <Board />
+      </div>
+      <div>
+        <h2 className="font-semibold">Game History</h2>
+      </div>
+    </div>
+  );
+}
 
 function calculateWinner(squares) {
   const lines = [

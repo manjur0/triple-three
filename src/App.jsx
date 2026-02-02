@@ -50,9 +50,11 @@ export default function Game() {
   const [xIsNext, setXisNext] = useState(true);
 
   const currentSquares = history[history.length - 1];
+
+  // handling play function
   const handlePlay = (nextSquare) => {
-    setHistory([...history, nextSquare]);
     setXisNext(!xIsNext);
+    setHistory([...history, nextSquare]);
   };
 
   // Rendering game history buttons
